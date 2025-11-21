@@ -16,7 +16,7 @@ jobs:
     - name: Set up SSH key
       uses: webfactory/ssh-agent@v0.5.3
       with:
-        ssh-private-key: ${{ secrets.DEPLOY_PRIVATE_KEY }}  # GitHub Secrets에 저장한 PEM 키
+        ssh-private-key: ${{ secrets.c }}  # GitHub Secrets에 저장한 PEM 키
 
     - name: Deploy to Nginx server
       run: |
@@ -25,13 +25,13 @@ jobs:
         sudo apt-get install -y openssh-client
 
         # 서버에 배포할 파일을 준비 (예: dist/ 또는 build/)
-        rsync -avz --delete ./dist/ username@your-server-ip:/var/www/html/
+        rsync -avz --delete ./dist/ ubuntu@54.180.147.37:/var/www/html/
 
         # 또는 scp를 사용하여 파일 복사 가능
-        # scp -i /path/to/private/key -r ./dist/ username@your-server-ip:/var/www/html/
+        # scp -i /path/to/private/key -r ./dist/ ubuntu@54.180.147.37:/var/www/html/
 
         # 서버에서 Nginx 리로드 (배포 후 Nginx 다시 시작)
-        ssh username@your-server-ip 'sudo systemctl restart nginx'
+        ssh ubuntu@54.180.147.37 'sudo systemctl restart nginx'
 
       env:
         PRIVATE_KEY: ${{ secrets.DEPLOY_PRIVATE_KEY }}  # PEM 키 사용
