@@ -1,0 +1,37 @@
+name: Deploy to Nginx Server
+
+on:
+  push:
+    branches:
+      - main  # 'main' 브랜치에 푸시될 때 자동으로 배포
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest  # GitHub Actions에서 사용할 환경 (우분투 사용)
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v2  # 리포지토리 내용을 체크아웃
+
+    - name: Set up SSH key
+      uses: webfactory/ssh-agent@v0.5.3
+      with:
+        ssh-private-key: ${{ secrets.DEPLOY_PRIVATE_KEY }}  # GitHub Secrets에 저장한 PEM 키
+
+    - name: Deploy to Nginx server
+      run: |
+        # 필요한 패키지 설치 (scp, ssh)
+        sudo apt-get update
+        sudo apt-get install -y openssh-client
+
+        # 서버에 배포할 파일을 준비 (예: dist/ 또는 build/)
+        rsync -avz --delete ./dist/ username@your-server-ip:/var/www/html/
+
+        # 또는 scp를 사용하여 파일 복사 가능
+        # scp -i /path/to/private/key -r ./dist/ username@your-server-ip:/var/www/html/
+
+        # 서버에서 Nginx 리로드 (배포 후 Nginx 다시 시작)
+        ssh username@your-server-ip 'sudo systemctl restart nginx'
+
+      env:
+        PRIVATE_KEY: ${{ secrets.DEPLOY_PRIVATE_KEY }}  # PEM 키 사용
