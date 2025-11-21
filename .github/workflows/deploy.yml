@@ -27,7 +27,7 @@ jobs:
     - name: Deploy to Nginx server
       run: |
         # 서버에 배포할 파일을 준비 (예: dist/ 또는 build/)
-        rsync -avz --delete ./dist/ ubuntu@54.180.147.37:/var/www/html/
+        rsync -avz --delete ./dist/ ubuntu@ec2-54-180-147-37.ap-northeast-2.compute.amazonaws.com:/var/www/html/
 
         # 서버에서 Nginx 리로드 (배포 후 Nginx 다시 시작)
-        ssh ubuntu@54.180.147.37 'sudo systemctl restart nginx'
+        ssh ubuntu@ec2-54-180-147-37.ap-northeast-2.compute.amazonaws.com 'sudo systemctl restart nginx'
